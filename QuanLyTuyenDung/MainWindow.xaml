@@ -1,0 +1,209 @@
+﻿<Window x:Class="QuanLyTuyenDung.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Quản lý Tuyển Dụng" Height="550" Width="900" Loaded="Window_Loaded">
+    <Grid>
+        <TabControl x:Name="mainTabControl">
+            <TabItem Header="Hồ Sơ Ứng Viên">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <GroupBox Header="Thông tin ứng viên" Grid.Row="0" Margin="0,0,0,10">
+                        <StackPanel Margin="10">
+                            <WrapPanel Margin="0,5">
+                                <TextBlock Text="Họ Tên:" Width="80" VerticalAlignment="Center" Margin="5"/>
+                                <TextBox x:Name="txtTen" Width="150" Margin="5"/>
+
+                                <TextBlock Text="Email:" Width="50" VerticalAlignment="Center" Margin="15,5,5,5"/>
+                                <TextBox x:Name="txtEmail" Width="150" Margin="5"/>
+                            </WrapPanel>
+
+                            <WrapPanel Margin="0,5">
+                                <TextBlock Text="Vị Trí:" Width="80" VerticalAlignment="Center" Margin="5"/>
+                                <ComboBox x:Name="cboViTri" Width="150" Margin="5">
+                                    <ComboBoxItem Content="Giám đốc"/>
+                                    <ComboBoxItem Content="Trưởng phòng"/>
+                                    <ComboBoxItem Content="Nhân viên"/>
+                                    <ComboBoxItem Content="Thực tập sinh"/>
+                                </ComboBox>
+
+                                <TextBlock Text="Link CV:" Width="60" VerticalAlignment="Center" Margin="15,5,5,5"/>
+                                <TextBox x:Name="txtLinkCVUngVien" Width="200" Margin="5"/>
+                            </WrapPanel>
+
+                            <Button Content="Thêm Mới" Width="100" Margin="5,10" HorizontalAlignment="Left" Click="BtnAddUV_Click"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <DataGrid x:Name="gridUngVien" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Họ Tên" Binding="{Binding HoTen}" Width="200"/>
+                            <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="200"/>
+                            <DataGridTextColumn Header="Vị Trí" Binding="{Binding ViTri}" Width="150"/>
+                            <DataGridTextColumn Header="Trạng Thái" Binding="{Binding TrangThai}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Lịch Phỏng Vấn">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <GroupBox Header="Đặt lịch phỏng vấn" Grid.Row="0" Margin="0,0,0,10">
+                        <WrapPanel Margin="5">
+                            <TextBlock Text="Chọn Ứng Viên:" VerticalAlignment="Center" Margin="5"/>
+                            <ComboBox x:Name="cboChonUV" Width="180" Margin="5" DisplayMemberPath="DisplayInfo" SelectedValuePath="Id"/>
+
+                            <TextBlock Text="Ngày PV:" VerticalAlignment="Center" Margin="5"/>
+                            <DatePicker x:Name="dpNgayPV" Width="120" Margin="5"/>
+
+                            <TextBlock Text="Người PV:" VerticalAlignment="Center" Margin="5"/>
+                            <TextBox x:Name="txtNguoiPV" Width="120" Margin="5"/>
+
+                            <Button Content="Tạo Lịch" Width="80" Margin="20,5" Click="BtnTaoLich_Click"/>
+                        </WrapPanel>
+                    </GroupBox>
+
+                    <DataGrid x:Name="gridLichPV" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Ngày Giờ" Binding="{Binding ThoiGian, StringFormat=\{0:dd/MM/yyyy\}}" Width="120"/>
+                            <DataGridTextColumn Header="Ứng Viên" Binding="{Binding TenUngVien}" Width="150"/>
+                            <DataGridTextColumn Header="Người PV" Binding="{Binding NguoiPhongVan}" Width="150"/>
+                            <DataGridTextColumn Header="Ghi Chú" Binding="{Binding GhiChu}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab Tiếp nhận hồ sơ -->
+            <TabItem x:Name="tabTiepNhanHS" Header="Tiếp nhận hồ sơ">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <GroupBox Header="Thông tin hồ sơ" Grid.Row="0" Margin="0,0,0,10">
+                        <StackPanel Margin="10">
+                            <WrapPanel Margin="0,5">
+                                <TextBlock Text="Chọn Ứng Viên:" Width="120" VerticalAlignment="Center"/>
+                                <ComboBox x:Name="cboUVTiepNhan" Width="250" DisplayMemberPath="DisplayInfo" SelectedValuePath="Id" SelectionChanged="CboUVTiepNhan_Changed"/>
+                            </WrapPanel>
+
+                            <WrapPanel Margin="0,5">
+                                <TextBlock Text="Vị trí ứng tuyển:" Width="120" VerticalAlignment="Center"/>
+                                <TextBox x:Name="txtViTriUT" Width="250" IsReadOnly="True" Background="#F0F0F0"/>
+                            </WrapPanel>
+
+                            <WrapPanel Margin="0,5">
+                                <TextBlock Text="Ngày nộp HS:" Width="120" VerticalAlignment="Center"/>
+                                <DatePicker x:Name="dpNgayNopHS" Width="250" IsEnabled="False" Background="#F0F0F0"/>
+                            </WrapPanel>
+
+                            <WrapPanel Margin="0,5">
+                                <TextBlock Text="Link CV:" Width="120" VerticalAlignment="Center"/>
+                                <TextBox x:Name="txtLinkCV" Width="250" IsReadOnly="True" Background="#F0F0F0"/>
+                            </WrapPanel>
+
+                            <WrapPanel Margin="0,5">
+                                <TextBlock Text="Ghi chú:" Width="120" VerticalAlignment="Top" Margin="0,5,0,0"/>
+                                <TextBox x:Name="txtGhiChuHS" Width="250" Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
+                            </WrapPanel>
+
+                            <Button Content="Tiếp nhận hồ sơ" Width="150" Margin="0,10" Click="BtnTiepNhanHS_Click"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <DataGrid x:Name="gridHoSoMoi" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Ứng viên" Binding="{Binding TenUngVien}" Width="150"/>
+                            <DataGridTextColumn Header="Vị trí" Binding="{Binding ViTriUngTuyen}" Width="120"/>
+                            <DataGridTextColumn Header="Ngày nộp" Binding="{Binding NgayNopHS, StringFormat=\{0:dd/MM/yyyy\}}" Width="100"/>
+                            <DataGridTextColumn Header="Trạng thái" Binding="{Binding TrangThai}" Width="100"/>
+                            <DataGridTextColumn Header="Ghi chú" Binding="{Binding GhiChu}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab Duyệt hồ sơ -->
+            <TabItem x:Name="tabDuyetHS" Header="Duyệt hồ sơ">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <DataGrid x:Name="gridDuyetHS" Grid.Row="0" AutoGenerateColumns="False" CanUserAddRows="False" SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Ứng viên" Binding="{Binding TenUngVien}" Width="150"/>
+                            <DataGridTextColumn Header="Vị trí" Binding="{Binding ViTriUngTuyen}" Width="120"/>
+                            <DataGridTextColumn Header="Ngày nộp" Binding="{Binding NgayNopHS, StringFormat=\{0:dd/MM/yyyy\}}" Width="100"/>
+                            <DataGridTextColumn Header="Link CV" Binding="{Binding LinkCV}" Width="200"/>
+                            <DataGridTextColumn Header="Trạng thái" Binding="{Binding TrangThai}" Width="100"/>
+                            <DataGridTextColumn Header="Ghi chú" Binding="{Binding GhiChu}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <GroupBox Header="Duyệt hồ sơ đã chọn" Grid.Row="1" Margin="0,10,0,0">
+                        <StackPanel Orientation="Horizontal" Margin="10">
+                            <TextBlock Text="Quyết định:" VerticalAlignment="Center" Margin="5"/>
+                            <ComboBox x:Name="cboQuyetDinh" Width="150" Margin="5">
+                                <ComboBoxItem Content="Đã duyệt"/>
+                                <ComboBoxItem Content="Từ chối"/>
+                            </ComboBox>
+                            <TextBlock Text="Ghi chú thêm:" VerticalAlignment="Center" Margin="15,5,5,5"/>
+                            <TextBox x:Name="txtGhiChuDuyet" Width="200" Margin="5"/>
+                            <Button Content="Cập nhật" Width="100" Margin="20,5" Click="BtnDuyetHS_Click"/>
+                        </StackPanel>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab Danh sách hồ sơ -->
+            <TabItem x:Name="tabDanhSachHS" Header="Danh sách hồ sơ">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <GroupBox Header="Lọc hồ sơ" Grid.Row="0" Margin="0,0,0,10">
+                        <StackPanel Orientation="Horizontal" Margin="10">
+                            <TextBlock Text="Trạng thái:" VerticalAlignment="Center" Margin="5"/>
+                            <ComboBox x:Name="cboLocTrangThai" Width="150" Margin="5" SelectionChanged="CboLocTrangThai_Changed">
+                                <ComboBoxItem Content="Tất cả" IsSelected="True"/>
+                                <ComboBoxItem Content="Chờ duyệt"/>
+                                <ComboBoxItem Content="Đã duyệt"/>
+                                <ComboBoxItem Content="Từ chối"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <DataGrid x:Name="gridDanhSachHS" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Ứng viên" Binding="{Binding TenUngVien}" Width="150"/>
+                            <DataGridTextColumn Header="Vị trí" Binding="{Binding ViTriUngTuyen}" Width="120"/>
+                            <DataGridTextColumn Header="Ngày nộp" Binding="{Binding NgayNopHS, StringFormat=\{0:dd/MM/yyyy\}}" Width="100"/>
+                            <DataGridTextColumn Header="Link CV" Binding="{Binding LinkCV}" Width="200"/>
+                            <DataGridTextColumn Header="Trạng thái" Binding="{Binding TrangThai}" Width="100"/>
+                            <DataGridTextColumn Header="Ghi chú" Binding="{Binding GhiChu}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>

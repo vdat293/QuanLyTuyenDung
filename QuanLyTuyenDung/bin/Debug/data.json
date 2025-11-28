@@ -1,0 +1,17 @@
+{
+  "UngViens": [],
+  "HoSoUngTuyens": [
+    {
+      "Id": 1,
+      "UngVienId": 1,
+      "TenUngVien": "Nguyễn Vũ Đat",
+      "ViTriUngTuyen": "Giám đốc",
+      "NgayNopHS": "2025-12-03T00:00:00",
+      "LinkCV": "acv.com",
+      "TrangThai": "Đã duyệt",
+      "GhiChu": "người nhà nên duyệt",
+      "DisplayInfo": "Nguyễn Vũ Đat - Giám đốc"
+    }
+  ],
+  "LichPVs": []
+}
